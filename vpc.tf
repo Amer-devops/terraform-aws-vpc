@@ -13,7 +13,7 @@ resource "aws_vpc" "main" {
   )
 }  
 
-# igw
+# Inter-net Gate-way = igw
 
 resource "aws_internet_gateway" "main" {
   vpc_id = aws_vpc.main.id
@@ -149,7 +149,6 @@ resource "aws_route_table" "database" {
 
 # NAT gateway
 
-# NAT gateway
 resource "aws_nat_gateway" "nat" {
   allocation_id = aws_eip.nat.id
   subnet_id     = aws_subnet.public[0].id
