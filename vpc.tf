@@ -163,10 +163,12 @@ resource "aws_nat_gateway" "nat" {
 
   # To ensure proper ordering, it is recommended to add an explicit dependency
   # on the Internet Gateway for the VPC.
+  
   depends_on = [aws_internet_gateway.main]
 }
 
  # Private egress route through NAT
+
 resource "aws_route" "private" {
   route_table_id            = aws_route_table.private.id
   destination_cidr_block    = "0.0.0.0/0"
@@ -174,6 +176,7 @@ resource "aws_route" "private" {
 }
 
 # Database egress route through NAT
+
 resource "aws_route" "database" {
   route_table_id            = aws_route_table.database.id
   destination_cidr_block    = "0.0.0.0/0"
